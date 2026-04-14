@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇬🇧 みんなのイギリス旅行 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+JP:wght@400;600&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F9F4EC;
+    --parchment: #EFE6D5;
+    --deep-green: #2C4A3E;
+    --forest: #3D6B5C;
+    --gold: #B8963E;
+    --gold-light: #D4AF70;
+    --burgundy: #6B2737;
+    --ink: #1E1A16;
+    --ink-light: #4A3F35;
+    --mist: #8B9E97;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Noto Serif JP', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== COVER ===== */
+  .cover {
+    background: var(--deep-green);
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 40px 24px;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(184,150,62,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 70%, rgba(107,39,55,0.15) 0%, transparent 60%);
+  }
+
+  .cover-border {
+    position: absolute;
+    inset: 16px;
+    border: 1px solid rgba(212,175,112,0.3);
+    pointer-events: none;
+  }
+  .cover-border::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(212,175,112,0.15);
+  }
+
+  /* Corner ornaments */
+  .corner {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-color: var(--gold-light);
+    border-style: solid;
+    opacity: 0.6;
+  }
+  .corner-tl { top: 22px; left: 22px; border-width: 2px 0 0 2px; }
+  .corner-tr { top: 22px; right: 22px; border-width: 2px 2px 0 0; }
+  .corner-bl { bottom: 22px; left: 22px; border-width: 0 0 2px 2px; }
+  .corner-br { bottom: 22px; right: 22px; border-width: 0 2px 2px 0; }
+
+  .cover-flag {
+    font-size: 52px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+    animation: floatFlag 4s ease-in-out infinite;
+  }
+  @keyframes floatFlag {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .cover-subtitle {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: 16px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+
+  .cover-title {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--cream);
+    font-size: clamp(36px, 9vw, 52px);
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.15;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+
+  .cover-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+  .cover-divider::before, .cover-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    width: 60px;
+  }
+  .cover-diamond {
+    color: var(--gold);
+    font-size: 17px;
+  }
+
+  .cover-dates {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold-light);
+    font-size: 18px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s forwards;
+  }
+
+  .cover-members {
+    margin-top: 28px;
+    display: flex;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.1s forwards;
+  }
+  .member-badge {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(212,175,112,0.3);
+    border-radius: 50px;
+    padding: 8px 18px;
+    color: var(--cream);
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: rgba(212,175,112,0.5);
+    font-size: 18px;
+    letter-spacing: 2px;
+    animation: bounce 2s ease-in-out infinite;
+    z-index: 1;
+  }
+  .scroll-hint svg { opacity: 0.5; }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== SECTION HEADERS ===== */
+  .section-header {
+    background: var(--deep-green);
+    padding: 28px 24px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .section-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+  }
+  .section-header-label {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .section-header-title {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--cream);
+    font-size: 26px;
+    font-weight: 600;
+  }
+
+  /* ===== ITINERARY ===== */
+  .itinerary { padding: 0; }
+
+  .day-card {
+    background: #fff;
+    margin: 16px 16px 0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(44,74,62,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .day-card:last-child { margin-bottom: 16px; }
+  .day-card:active { transform: scale(0.99); }
+
+  .day-header {
+    display: flex;
+    align-items: stretch;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .day-badge {
+    background: var(--deep-green);
+    color: var(--cream);
+    min-width: 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 8px;
+    position: relative;
+  }
+  .day-badge::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 15%; bottom: 15%;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, var(--gold-light), transparent);
+  }
+  .day-badge-day {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--gold-light);
+  }
+  .day-badge-weekday {
+    font-size: 18px;
+    margin-top: 2px;
+    color: var(--mist);
+    letter-spacing: 1px;
+  }
+  .day-badge-date {
+    font-size: 17px;
+    color: rgba(139,158,151,0.7);
+    margin-top: 1px;
+  }
+
+  .day-summary {
+    flex: 1;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .day-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .day-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .tag {
+    background: var(--parchment);
+    color: var(--ink-light);
+    font-size: 17px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    border: 1px solid rgba(184,150,62,0.2);
+  }
+  .tag.must { background: rgba(107,39,55,0.08); color: var(--burgundy); border-color: rgba(107,39,55,0.2); }
+
+  .day-toggle {
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    color: var(--mist);
+  }
+  .day-toggle svg {
+    transition: transform 0.3s;
+  }
+  .day-card.open .day-toggle svg {
+    transform: rotate(180deg);
+  }
+
+  .day-detail {
+    display: none;
+    border-top: 1px solid var(--parchment);
+  }
+  .day-card.open .day-detail {
+    display: block;
+    animation: slideDown 0.3s ease;
+  }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .schedule-list {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .schedule-item {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    position: relative;
+  }
+  .schedule-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 36px;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--gold-light), transparent);
+    opacity: 0.3;
+  }
+
+  .schedule-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--parchment);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    border: 1px solid rgba(184,150,62,0.2);
+    position: relative;
+    z-index: 1;
+  }
+
+  .schedule-content { flex: 1; padding-top: 4px; }
+  .schedule-time {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+  }
+  .schedule-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .schedule-note {
+    font-size: 18px;
+    color: var(--ink-light);
+    line-height: 1.5;
+  }
+  .schedule-note.tip {
+    background: rgba(184,150,62,0.08);
+    border-left: 2px solid var(--gold-light);
+    padding: 4px 8px;
+    border-radius: 0 4px 4px 0;
+    margin-top: 4px;
+  }
+
+  /* ===== MUST-GO SECTION ===== */
+  .mustgo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 16px;
+  }
+  .mustgo-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px 14px;
+    box-shadow: 0 2px 10px rgba(44,74,62,0.07);
+    border: 1px solid var(--parchment);
+    position: relative;
+    overflow: hidden;
+  }
+  .mustgo-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  }
+  .mustgo-icon { font-size: 28px; margin-bottom: 8px; display: block; }
+  .mustgo-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .mustgo-note {
+    font-size: 17px;
+    color: var(--ink-light);
+    line-height: 1.4;
+  }
+  .mustgo-badge {
+    position: absolute;
+    top: 10px; right: 10px;
+    background: var(--burgundy);
+    color: #fff;
+    font-size: 14px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== TIPS ===== */
+  .tips-list {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .tip-item {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    gap: 12px;
+    box-shadow: 0 1px 8px rgba(44,74,62,0.06);
+  }
+  .tip-icon { font-size: 22px; flex-shrink: 0; }
+  .tip-content {}
+  .tip-title { font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tip-text { font-size: 18px; color: var(--ink-light); line-height: 1.6; }
+
+  /* ===== BOOKING ===== */
+  .booking-list {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .booking-item {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 1px 8px rgba(44,74,62,0.06);
+    border-left: 3px solid var(--gold);
+  }
+  .booking-item.done { border-left-color: var(--forest); }
+  .booking-item.pending { border-left-color: var(--burgundy); }
+  .booking-icon { font-size: 20px; }
+  .booking-content { flex: 1; }
+  .booking-name { font-size: 16px; font-weight: 600; color: var(--ink); }
+  .booking-info { font-size: 18px; color: var(--ink-light); margin-top: 2px; }
+  .booking-status {
+    font-size: 17px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .status-done { background: rgba(61,107,92,0.12); color: var(--forest); }
+  .status-pending { background: rgba(107,39,55,0.1); color: var(--burgundy); }
+  .status-todo { background: rgba(184,150,62,0.12); color: var(--gold); }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: var(--deep-green);
+    padding: 32px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .footer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+  }
+  .footer-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+  .footer-text {
+    color: rgba(249,244,236,0.5);
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  /* ===== SECTION WRAP ===== */
+  .section { margin-bottom: 0; }
+  .section + .section { margin-top: 24px; }
+
+  /* ===== FLIGHT/HOTEL CARD ===== */
+  .fh-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 16px;
+  }
+  .fh-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 10px rgba(44,74,62,0.07);
+  }
+  .fh-label {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 17px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .fh-main { font-size: 16px; font-weight: 600; color: var(--ink); }
+  .fh-sub { font-size: 18px; color: var(--ink-light); margin-top: 3px; line-height: 1.4; }
+  .fh-placeholder {
+    color: var(--mist);
+    font-style: italic;
+    font-size: 18px;
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <div class="cover-border"></div>
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+
+  <div class="cover-flag">🇬🇧</div>
+  <div class="cover-subtitle">Our Trip to the UK · 2026</div>
+  <h1 class="cover-title">みんなの<br>イギリス旅行</h1>
+  <div class="cover-divider"><span class="cover-diamond">◆</span></div>
+  <div class="cover-dates">5月18日（月）夜 日本出発<br>5月19日（火）〜 5月26日（火）ロンドン滞在<br><span style="font-size:17px; opacity:0.7;">7泊8日 · ロンドン</span></div>
+  <div class="cover-members">
+    <div class="member-badge">👩 久美子ねーさん</div>
+    <div class="member-badge">👨 タケシ君</div>
+    <div class="member-badge">👩 ともみんこ</div>
+  </div>
+  <div class="scroll-hint">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+    SCROLL
+  </div>
+</section>
+
+<!-- FLIGHT & HOTEL -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-header-label">✈ Flight & Stay</div>
+    <div class="section-header-title">フライト・ホテル</div>
+  </div>
+  <div class="fh-grid">
+
+    <!-- 往路① -->
+    <div class="fh-card">
+      <div class="fh-label">✈ 往路①</div>
+      <div class="fh-main">関空 → シンガポール</div>
+      <div class="fh-sub">
+        5/18（月）夜 出発<br>
+        <strong>Boeing 787-10</strong>　ビジネスクラス<br>
+        <span style="font-size:14px; color:var(--gold);">💡 最新鋭機！窓が大きく気圧が低め・湿度が保たれて体に優しい✨</span>
+      </div>
+    </div>
+
+    <!-- 往路② -->
+    <div class="fh-card">
+      <div class="fh-label">✈ 往路②</div>
+      <div class="fh-main">シンガポール → ロンドン</div>
+      <div class="fh-sub">
+        5/19（火）08:00 ヒースロー着<br>
+        <strong>Boeing 777-300ER</strong>　ビジネスクラス<br>
+        <span style="font-size:14px; color:var(--gold);">💡 長距離国際線の主力機。強力なGE90エンジン搭載で安定飛行！</span>
+      </div>
+    </div>
+
+    <!-- 復路① -->
+    <div class="fh-card">
+      <div class="fh-label">✈ 復路①</div>
+      <div class="fh-main">ロンドン → シンガポール</div>
+      <div class="fh-sub">
+        5/26（火）午前便 ヒースロー発<br>
+        <strong>Airbus A380-800</strong>　ビジネスクラス ⭐<br>
+        <span style="font-size:14px; color:var(--gold);">💡 世界最大の2階建て旅客機！SQのシートはポルトローナ・フラウ社製フルグレインレザーの手縫い仕様。化粧室はペンハリガン。</span>
+      </div>
+    </div>
+
+    <!-- 復路② -->
+    <div class="fh-card">
+      <div class="fh-label">✈ 復路②</div>
+      <div class="fh-main">シンガポール → 関空</div>
+      <div class="fh-sub">
+        帰国便<br>
+        <strong>Boeing 787-10</strong>　ビジネスクラス<br>
+        <span style="font-size:14px; color:var(--gold);">💡 往路①と同じ機材！乗り比べの旅、全4区間コンプリート✈️</span>
+      </div>
+    </div>
+
+    <!-- ホテル -->
+    <div class="fh-card" style="grid-column: 1/-1;">
+      <div class="fh-label">🏨 ホテル</div>
+      <div class="fh-main">ロンドン・マリオットホテル・マーブルアーチ</div>
+      <div class="fh-sub">
+        📍 134 George Street, London, W1H 5DN<br>
+        📍 134 George Street, London, W1H 5DN<br>
+        チェックイン：5/19（火）　チェックアウト：5/26（火）
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MUST-GO -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-header-label">★ Must Go</div>
+    <div class="section-header-title">絶対外せない！</div>
+  </div>
+  <div class="mustgo-grid">
+    <div class="mustgo-card" style="border-top-color: var(--forest);">
+      <span class="mustgo-badge" style="background:var(--forest);">✓ 予約済</span>
+      <span class="mustgo-icon">🏰</span>
+      <div class="mustgo-name">ウィンザー城</div>
+      <div class="mustgo-note">5/21（木）10:30入場・3名<br></div>
+    </div>
+    <div class="mustgo-card">
+      <span class="mustgo-icon">🎓</span>
+      <div class="mustgo-name">オックスフォード</div>
+      <div class="mustgo-note">土曜日帰り。予約不要・ぷらっと散歩＆パント！</div>
+    </div>
+    <div class="mustgo-card">
+      <span class="mustgo-icon">👑</span>
+      <div class="mustgo-name">バッキンガム宮殿</div>
+      <div class="mustgo-note">水曜に外観見学。衛兵交代式は午前中</div>
+    </div>
+    <div class="mustgo-card" style="border-top-color: var(--forest);">
+      <span class="mustgo-badge" style="background:var(--forest);">✓ 予約済</span>
+      <span class="mustgo-icon">🫖</span>
+      <div class="mustgo-name">サヴォイ<br>アフタヌーンティー</div>
+      <div class="mustgo-note">5/20（水）14:45〜 Gallery<br>3名</div>
+    </div>
+  </div>
+</section>
+
+<!-- ITINERARY -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-header-label">📅 Itinerary</div>
+    <div class="section-header-title">旅程</div>
+  </div>
+  <div class="itinerary" id="itinerary">
+
+    <!-- Day 1 -->
+    <div class="day-card" onclick="toggleDay(this)">
+      <div class="day-header">
+        <div class="day-badge">
+          <div class="day-badge-day">Day1</div>
+          <div class="day-badge-weekday">火曜</div>
+          <div class="day-badge-date">5/19</div>
+        </div>
+        <div class="day-summary">
+          <div class="day-title">ロンドン到着＋ナイツブリッジまでお散歩 ✈</div>
+          <div class="day-tags">
+            <span class="tag">到着日</span>
+            <span class="tag">ハロッズ</span>
+            <span class="tag">スーパー巡り</span>
+          </div>
+        </div>
+        <div class="day-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+      <div class="day-detail">
+        <div class="schedule-list">
+          <div class="schedule-item">
+            <div class="schedule-icon">✈</div>
+            <div class="schedule-content">
+              <div class="schedule-time">08:00</div>
+              <div class="schedule-name">ヒースロー空港到着</div>
+              <div class="schedule-note">入国審査・荷物受け取り。エリザベス線でPaddington→Bond Street（Marble Arch最寄）</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">🏨</div>
+            <div class="schedule-content">
+              <div class="schedule-time">午前</div>
+              <div class="schedule-name">ホテルチェックイン（アーリーチェックイン）</div>
+              <div class="schedule-note tip">💡 アーリーチェックインできれば午前中には部屋に入れる。無理なら荷物を預けてそのまま出発！</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">🛒</div>
+            <div class="schedule-content">
+              <div class="schedule-time">午前〜昼</div>
+              <div class="schedule-name">Tesco Express（Marble Arch目の前）</div>
+              <div class="schedule-note">40 Marble Arch, Edgware Rd / 7〜23時営業。到着直後の水・軽食・日用品の調達はここが最速！</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">🐟</div>
+            <div class="schedule-content">
+              <div class="schedule-time">昼食</div>
+              <div class="schedule-name">フィッシュ＆チップス</div>
+              <div class="schedule-note">初日の胃袋は優しく。ホテル近くのパブで定番料理でスタート！</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">🛍</div>
+            <div class="schedule-content">
+              <div class="schedule-time">午後</div>
+              <div class="schedule-name">M&S Foodhall（Oxford St / Marble Archから徒歩5分）</div>
+              <div class="schedule-note">24 Orchard St / 8〜21時営業。お土産向き食品が豊富で評価も高い。ピクニックランチの食材調達にも◎</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">🏰</div>
+            <div class="schedule-content">
+              <div class="schedule-time">午後〜夕方</div>
+              <div class="schedule-name">Marble Arch → Hyde Park → ナイツブリッジ散歩</div>
+              <div class="schedule-note tip">💡 体力があればハイドパークを抜けてナイツブリッジまで！ハロッズをのぞいて、ジェットラグ解消の歩きがてら英国気分を満喫。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">🛒</div>
+            <div class="schedule-content">
+              <div class="schedule-time">ナイツブリッジ到着後</div>
+              <div class="schedule-name">Little Waitrose（ハロッズの真向かい！）</div>
+              <div class="schedule-note">118 Brompton Rd / 7〜22時（毎日営業）。ドバイでもおなじみのあのWaitrose！ハロッズのついでに必ず寄って😄</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">🌙</div>
+            <div class="schedule-content">
+              <div class="schedule-time">夜</div>
+              <div class="schedule-name">早め就寝</div>
+              <div class="schedule-note">明日はサヴォイAT！余裕を持って早めに休息を。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 2 -->
+    <div class="day-card" onclick="toggleDay(this)">
+      <div class="day-header">
+        <div class="day-badge">
+          <div class="day-badge-day">Day2</div>
+          <div class="day-badge-weekday">水曜</div>
+          <div class="day-badge-date">5/20</div>
+        </div>
+        <div class="day-summary">
+          <div class="day-title">トラファルガー広場＋9番バス＋サヴォイAT 🫖</div>
+          <div class="day-tags">
+            <span class="tag must">⭐ サヴォイ予約済</span>
+            <span class="tag must">🚌 9番バス</span>
+            <span class="tag">夜景</span>
+          </div>
+        </div>
+        <div class="day-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+      <div class="day-detail">
+        <div class="schedule-list">
+          <div class="schedule-item">
+            <div class="schedule-icon">🦁</div>
+            <div class="schedule-content">
+              <div class="schedule-time">午前</div>
+              <div class="schedule-name">トラファルガー広場（大佐スポット！）</div>
+              <div class="schedule-note">ネルソン提督の柱と獅子像。写真たっぷり撮りましょう 📸 Leicester Square駅から徒歩すぐ。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">🚌</div>
+            <div class="schedule-content">
+              <div class="schedule-time">午前〜昼</div>
+              <div class="schedule-name">9番バスで観光 🎉</div>
+              <div class="schedule-note">二階の一番前の席をキープ！トラファルガー→ピカデリー→ハロッズ→ケンジントン方面。まるで動く展望台！軽めのランチはバス移動の途中で。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">🫖</div>
+            <div class="schedule-content">
+              <div class="schedule-time">14:45〜【予約済！】</div>
+              <div class="schedule-name">サヴォイ アフタヌーンティー「Gallery」✨</div>
+              <div class="schedule-note tip">💡 会場：Gallery（103 The Strand WC2R 0EY）。Tel: 020 7836 4343。スマートカジュアルのドレスコードあり。ゆっくり2時間たっぷり味わって！</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">🎪</div>
+            <div class="schedule-content">
+              <div class="schedule-time">夕方</div>
+              <div class="schedule-name">コヴェントガーデン → Waterloo Bridge（夕景）</div>
+              <div class="schedule-note">サヴォイから徒歩5分でコヴェントガーデン。そこからWaterloo Bridgeへ。夕焼けのテムズ川と街並みが最高！</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">🌃</div>
+            <div class="schedule-content">
+              <div class="schedule-time">夜</div>
+              <div class="schedule-name">South Bank散歩 → ビッグベン夜景</div>
+              <div class="schedule-note tip">💡 ロンドンアイ→ビッグベンのライトアップ。昼と全然違う幻想的なロンドンを堪能して！</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 3 -->
+    <div class="day-card" onclick="toggleDay(this)">
+      <div class="day-header">
+        <div class="day-badge">
+          <div class="day-badge-day">Day3</div>
+          <div class="day-badge-weekday">木曜</div>
+          <div class="day-badge-date">5/21</div>
+        </div>
+        <div class="day-summary">
+          <div class="day-title">ウィンザー城 👑</div>
+          <div class="day-tags">
+            <span class="tag must">⭐ Must Go</span>
+            <span class="tag">要予約</span>
+            <span class="tag">日帰り</span>
+          </div>
+        </div>
+        <div class="day-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+      <div class="day-detail">
+        <div class="schedule-list">
+          <div class="schedule-item">
+            <div class="schedule-icon">🚂</div>
+            <div class="schedule-content">
+              <div class="schedule-time">午前</div>
+              <div class="schedule-name">Paddington駅 → Windsor & Eton Central駅</div>
+              <div class="schedule-note">電車で約40〜50分。SWR（サウスウエスタン鉄道）またはGWR利用。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">🏰</div>
+            <div class="schedule-content">
+              <div class="schedule-time">午前〜午後</div>
+              <div class="schedule-name">ウィンザー城 見学【予約済！】</div>
+              <div class="schedule-note tip">💡 10:30入場。E-Ticket（メールをスマホに保存しておいて）。セントジョージ礼拝堂必見！ゆっくり・感じる・余白多めに90〜120分を目安に。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">🍽</div>
+            <div class="schedule-content">
+              <div class="schedule-time">昼食</div>
+              <div class="schedule-name">ウィンザー城周辺で軽食</div>
+              <div class="schedule-note">城の外にカフェやパブが多数。テラス席があるお店で英国気分を味わって。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">🌳</div>
+            <div class="schedule-content">
+              <div class="schedule-time">午後</div>
+              <div class="schedule-name">ウィンザー市街散策 or ロングウォーク</div>
+              <div class="schedule-note">城から続くThe Long Walk（3kmの直線並木道）は圧巻。体力に合わせて散策を。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">🏡</div>
+            <div class="schedule-content">
+              <div class="schedule-time">夕方</div>
+              <div class="schedule-name">ロンドンに戻り夕食・休憩</div>
+              <div class="schedule-note">ホテル近くのレストランでゆっくりディナー。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 4 -->
+    <div class="day-card" onclick="toggleDay(this)">
+      <div class="day-header">
+        <div class="day-badge">
+          <div class="day-badge-day">Day4</div>
+          <div class="day-badge-weekday">金曜</div>
+          <div class="day-badge-date">5/22</div>
+        </div>
+        <div class="day-summary">
+          <div class="day-title">ノーザンプトン日帰り 🥿</div>
+          <div class="day-tags">
+            <span class="tag must">⭐ 平日限定</span>
+            <span class="tag">日帰り</span>
+            <span class="tag">靴ショッピング</span>
+          </div>
+        </div>
+        <div class="day-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+      <div class="day-detail">
+        <div class="schedule-list">
+          <div class="schedule-item">
+            <div class="schedule-icon">🚇</div>
+            <div class="schedule-content">
+              <div class="schedule-time">朝 出発</div>
+              <div class="schedule-name">Marble Arch → Euston駅（地下鉄10分）</div>
+              <div class="schedule-note tip">💡 Euston発 London Northwestern Railway。最速55分〜1時間15分でNorthampton着。事前にチケット購入がお得（£9〜）！</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">👞</div>
+            <div class="schedule-content">
+              <div class="schedule-time">Northampton Station 着</div>
+              <div class="schedule-name">① John Lobb</div>
+              <div class="schedule-note">まず最初はここから。英国王室御用達の最高峰。アウトレット品は特に要チェック！</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">👞</div>
+            <div class="schedule-content">
+              <div class="schedule-name">② Church's</div>
+              <div class="schedule-note">Prada傘下になっても変わらぬ英国品質。ファクトリーショップならではの価格で。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">👞</div>
+            <div class="schedule-content">
+              <div class="schedule-name">③ Crockett &amp; Jones</div>
+              <div class="schedule-note">コスパと品質のバランスが絶妙。ジェームズ・ボンドも愛用する老舗中の老舗。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">👞</div>
+            <div class="schedule-content">
+              <div class="schedule-name">④ Tricker's（任意）</div>
+              <div class="schedule-note tip">💡 カントリーブーツの聖地。お時間と体力次第でどうぞ😄</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">👞</div>
+            <div class="schedule-content">
+              <div class="schedule-name">⑤ Edward Green</div>
+              <div class="schedule-note">締めはここ。英国靴の中でも最高峰のひとつ。ラストの美しさは別格。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">🚆</div>
+            <div class="schedule-content">
+              <div class="schedule-time">夕方 帰路</div>
+              <div class="schedule-name">Northampton Station → London Euston（50分〜）</div>
+              <div class="schedule-note tip">💡 夕方ラッシュ（16〜19時）を避けて早めの便が◎。翌日はオックスフォード！ゆっくり休んでね。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 5 -->
+    <div class="day-card" onclick="toggleDay(this)">
+      <div class="day-header">
+        <div class="day-badge">
+          <div class="day-badge-day">Day5</div>
+          <div class="day-badge-weekday">土曜</div>
+          <div class="day-badge-date">5/23</div>
+        </div>
+        <div class="day-summary">
+          <div class="day-title">オックスフォード日帰り 🎓</div>
+          <div class="day-tags">
+            <span class="tag must">⭐ Must Go</span>
+            <span class="tag">日帰り</span>
+            <span class="tag">ぷらっと</span>
+          </div>
+        </div>
+        <div class="day-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+      <div class="day-detail">
+        <div class="schedule-list">
+          <div class="schedule-item">
+            <div class="schedule-icon">🚌</div>
+            <div class="schedule-content">
+              <div class="schedule-time">09:00頃</div>
+              <div class="schedule-name">Oxford Tube バスで出発（Marble Archから乗れる！）</div>
+              <div class="schedule-note tip">💡 ホテルから徒歩でバス停へ。乗換なし・座るだけで約1時間40分。Oxford中心部（Gloucester Green）着＝ラドクリフカメラまで徒歩5分！電車より断然ラク。<br>▷ <a href="https://www.oxfordtube.com/" style="color:var(--gold);">oxfordtube.com</a>（往復割引あり・当日購入OK）</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">🎓</div>
+            <div class="schedule-content">
+              <div class="schedule-time">昼〜午後</div>
+              <div class="schedule-name">オックスフォード散策「空気に入る」旅</div>
+              <div class="schedule-note">ラドクリフカメラ・ボドリアン図書館外観・Addison's Walk・Magdalen College周辺を気ままにぷらっと。予約不要・ガイド不要！「見る」より「歩く・止まる・感じる」が正解。カレッジは外観だけでも十分絵になる。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">☕</div>
+            <div class="schedule-content">
+              <div class="schedule-time">カフェ休憩</div>
+              <div class="schedule-name">Vaults & Garden Café（本命）</div>
+              <div class="schedule-note">ラドクリフカメラの目の前。景色が"オックスフォードそのもの"。外席がおすすめ。軽食あり。チャッピーが「ともみんの世界観どまん中」と太鼓判！</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">🍺</div>
+            <div class="schedule-content">
+              <div class="schedule-time">ランチ</div>
+              <div class="schedule-name">オックスフォード パブ厳選4候補</div>
+              <div class="schedule-note">
+                🥇 <strong>The Turf Tavern</strong>：13世紀・路地裏・雰囲気最高・学生御用達。観光客満足度も◎ 安定の本命。<br><br>
+                🥇 <strong>The Trout Inn</strong>：テムズ川沿い・17世紀の建物・テラスあり。「景色込みで満足度MAX」。街から少し足をのばす価値あり！<br><br>
+                🥈 <strong>The Perch</strong>：茅葺き屋根・広い庭・昼が最高。「英国の休日そのもの」な超癒し系。のんびりしたい日に。<br><br>
+                🥉 <strong>Eagle and Child</strong>：トールキン&C.S.ルイスゆかりの歴史的パブ（Turf Tavernが混んでいたらここへ）
+              </div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">🚣</div>
+            <div class="schedule-content">
+              <div class="schedule-time">午後のハイライト</div>
+              <div class="schedule-name">パント（川下り）で遊ぶ！🎉</div>
+              <div class="schedule-note tip">💡 Magdalen Bridge Boathouse などでレンタル可。棒で川底を突いて進む英国伝統の川遊び！英語できなくても体で楽しめる。3人でわいわいするのに最高。ずぶ濡れ注意😄</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">📚</div>
+            <div class="schedule-content">
+              <div class="schedule-time">散策</div>
+              <div class="schedule-name">街ぶらり・大学グッズショッピング</div>
+              <div class="schedule-note">小さな本屋さん・大学グッズショップ・かわいい雑貨屋が点在。ゆっくり歩くだけで絵になる街並み。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">🏡</div>
+            <div class="schedule-content">
+              <div class="schedule-time">夕方</div>
+              <div class="schedule-name">ロンドンに戻り夕食</div>
+              <div class="schedule-note">疲れていたらテイクアウトでホテルリラックスも◎</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 6 -->
+    <div class="day-card" onclick="toggleDay(this)">
+      <div class="day-header">
+        <div class="day-badge">
+          <div class="day-badge-day">Day6</div>
+          <div class="day-badge-weekday">日曜</div>
+          <div class="day-badge-date">5/24</div>
+        </div>
+        <div class="day-summary">
+          <div class="day-title">コヴェントガーデン＋Soho散歩</div>
+          <div class="day-tags">
+            <span class="tag">マーケット</span>
+            <span class="tag">ストリート</span>
+            <span class="tag">🗓 予定追加予定</span>
+          </div>
+        </div>
+        <div class="day-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+      <div class="day-detail">
+        <div class="schedule-list">
+          <div class="schedule-item">
+            <div class="schedule-icon">🎪</div>
+            <div class="schedule-content">
+              <div class="schedule-time">午前</div>
+              <div class="schedule-name">コヴェントガーデン</div>
+              <div class="schedule-note tip">💡 日曜はストリートパフォーマー・マーケット最高潮！見て歩くだけでも楽しい。カフェやテイクアウトで軽く済ませるのがスマート（レストランは混雑）。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">🛤</div>
+            <div class="schedule-content">
+              <div class="schedule-time">昼前</div>
+              <div class="schedule-name">Soho散歩</div>
+              <div class="schedule-note">コヴェントガーデンからSohoへ徒歩移動。おしゃれなカフェやショップが並ぶ界隈。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">📝</div>
+            <div class="schedule-content">
+              <div class="schedule-time">昼〜夜</div>
+              <div class="schedule-name">未定 ／ みんなの希望を入れる枠！</div>
+              <div class="schedule-note tip">💡 タケシ君・久美子ねーさんの希望スポットをここに入れてね✨</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 7 -->
+    <div class="day-card" onclick="toggleDay(this)">
+      <div class="day-header">
+        <div class="day-badge">
+          <div class="day-badge-day">Day7</div>
+          <div class="day-badge-weekday">月曜</div>
+          <div class="day-badge-date">5/25</div>
+        </div>
+        <div class="day-summary">
+          <div class="day-title">ハロッズ＋リージェント通り〜＋みんなの希望枠 🛍</div>
+          <div class="day-tags">
+            <span class="tag">ショッピング</span>
+            <span class="tag">最終夜</span>
+            <span class="tag">🗓 予定追加予定</span>
+          </div>
+        </div>
+        <div class="day-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+      <div class="day-detail">
+        <div class="schedule-list">
+          <div class="schedule-item">
+            <div class="schedule-icon">🏬</div>
+            <div class="schedule-content">
+              <div class="schedule-time">午前</div>
+              <div class="schedule-name">ハロッズ → ハーヴェイ・ニコルズ</div>
+              <div class="schedule-note">地下鉄：Knightsbridge駅直結。食品フロアとファッションを中心に見学。お土産の買い物もここで！</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">🛍</div>
+            <div class="schedule-content">
+              <div class="schedule-time">午後</div>
+              <div class="schedule-name">リージェントストリート → サヴィル・ロウ → リバティ → スマイソン</div>
+              <div class="schedule-note">🟢 徒歩ゾーンを贅沢に歩く！リージェント（建物が美しい）→ サヴィル・ロウ（英国最高峰テーラー街）→ リバティ（建物ごと楽しむ）→ スマイソン（文具・革小物）。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">📝</div>
+            <div class="schedule-content">
+              <div class="schedule-time">昼〜夕方</div>
+              <div class="schedule-name">未定 ／ みんなの希望を入れる枠！</div>
+              <div class="schedule-note tip">💡 タケシ君・久美子ねーさんの希望スポットをここに入れてね✨</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">🌙</div>
+            <div class="schedule-content">
+              <div class="schedule-time">夜</div>
+              <div class="schedule-name">最後のロンドンディナー 🥂</div>
+              <div class="schedule-note tip">💡 明日は帰国なので早めに切り上げて荷造りを。テムズ沿いのレストランやガストロパブで旅の締めくくりを乾杯！</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 8 -->
+    <div class="day-card" onclick="toggleDay(this)">
+      <div class="day-header">
+        <div class="day-badge">
+          <div class="day-badge-day">Day8</div>
+          <div class="day-badge-weekday">火曜</div>
+          <div class="day-badge-date">5/26</div>
+        </div>
+        <div class="day-summary">
+          <div class="day-title">帰国日 ✈</div>
+          <div class="day-tags">
+            <span class="tag">帰国</span>
+            <span class="tag">午前便</span>
+          </div>
+        </div>
+        <div class="day-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+      <div class="day-detail">
+        <div class="schedule-list">
+          <div class="schedule-item">
+            <div class="schedule-icon">🌅</div>
+            <div class="schedule-content">
+              <div class="schedule-time">早朝</div>
+              <div class="schedule-name">パッキング＆チェックアウト</div>
+              <div class="schedule-note">午前便のため余裕を持って準備を。前日夜のうちに大まかに荷造りしておくと安心。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">🚇</div>
+            <div class="schedule-content">
+              <div class="schedule-time">出発</div>
+              <div class="schedule-name">ヒースロー空港へ</div>
+              <div class="schedule-note tip">💡 エリザベス線でPaddington→Heathrow（約25分）。余裕を持って3時間前には空港着を目標に！</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-icon">✈</div>
+            <div class="schedule-content">
+              <div class="schedule-time">午前便</div>
+              <div class="schedule-name">ロンドン発 → シンガポール経由 → 帰国</div>
+              <div class="schedule-note">お疲れさまでした！素敵な旅になりますように 🌸</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BOOKING STATUS -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-header-label">📋 To-Do</div>
+    <div class="section-header-title">予約・準備リスト</div>
+  </div>
+  <div class="booking-list">
+    <div class="booking-item pending" style="border-left-color: #c0392b; background: rgba(192,57,43,0.04);">
+      <div class="booking-icon">🛂</div>
+      <div class="booking-content">
+        <div class="booking-name" style="color:#c0392b;">ETA（電子渡航認証）⚠️ 最重要</div>
+        <div class="booking-info">gov.uk/eta · パスポート・クレカ・メールがあれば申請完了。出発1週間前までに必ず！ビザ不要・ETAは必要。</div>
+      </div>
+      <div class="booking-status" style="background:rgba(192,57,43,0.12);color:#c0392b;font-size:14px;padding:3px 8px;border-radius:20px;font-weight:600;">必須</div>
+    </div>
+    <div class="booking-item done">
+      <div class="booking-icon">✈</div>
+      <div class="booking-content">
+        <div class="booking-name">フライト（SQ）全区間ビジネスクラス</div>
+        <div class="booking-info">往路①関空→SIN：B787-10 / 往路②SIN→LHR：B777-300ER<br>復路①LHR→SIN：A380-800 / 復路②SIN→関空：B787-10</div>
+      </div>
+      <div class="booking-status status-done">✓ 完了</div>
+    </div>
+    <div class="booking-item done">
+      <div class="booking-icon">🏨</div>
+      <div class="booking-content">
+        <div class="booking-name">ホテル</div>
+        <div class="booking-info">ロンドン・マリオットホテル・マーブルアーチ</div>
+      </div>
+      <div class="booking-status status-done">✓ 完了</div>
+    </div>
+    <div class="booking-item done">
+      <div class="booking-icon">🫖</div>
+      <div class="booking-content">
+        <div class="booking-name">サヴォイ アフタヌーンティー（Gallery）</div>
+        <div class="booking-info">5/20（水）14:45〜 </div>
+      </div>
+      <div class="booking-status status-done">✓ 完了</div>
+    </div>
+    <div class="booking-item done">
+      <div class="booking-icon">🏰</div>
+      <div class="booking-content">
+        <div class="booking-name">ウィンザー城チケット</div>
+        <div class="booking-info">5/21（木）10:30入場 / </div>
+      </div>
+      <div class="booking-status status-done">✓ 完了</div>
+    </div>
+    <div class="booking-item done" style="border-left-color: var(--gold);">
+      <div class="booking-icon">🎉</div>
+      <div class="booking-content">
+        <div class="booking-name" style="color:var(--gold);">必要な予約はすべて完了！</div>
+        <div class="booking-info">あとはETA申請を忘れずに → gov.uk/eta</div>
+      </div>
+      <div class="booking-status" style="background:rgba(184,150,62,0.12);color:var(--gold);font-size:14px;padding:3px 8px;border-radius:20px;font-weight:600;">OK!</div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-header-label">💡 Tips</div>
+    <div class="section-header-title">知っておくと便利なこと</div>
+  </div>
+  <div class="tips-list">
+    <div class="tip-item" style="border-left: 3px solid #c0392b; background: rgba(192,57,43,0.04);">
+      <div class="tip-icon">🛂</div>
+      <div class="tip-content">
+        <div class="tip-title" style="color:#c0392b;">ETA（電子渡航認証）を忘れずに！</div>
+        <div class="tip-text">日本国籍でもイギリス入国にはETA（Electronic Travel Authorisation）が必要です。gov.uk/eta から申請。パスポート・クレカ・メールアドレスがあれば数分で完了。出発1週間前までに！</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">📱</div>
+      <div class="tip-content">
+        <div class="tip-title">移動はApple Pay一択</div>
+        <div class="tip-text">地下鉄・バスはApple Pay（コンタクトレス）で乗れます。地下鉄は入る＆出るときにタッチ、バスは乗るときだけタッチ。3人それぞれのiPhoneで統一するのがポイント！</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">🟢</div>
+      <div class="tip-content">
+        <div class="tip-title">ともみん流 移動ゾーン分け</div>
+        <div class="tip-text">🟢 徒歩：リージェント・サヴィルロウ（15分で歩ける）<br>🟡 9番バス：ビッグベン・チャイナタウン周辺（二階最前列！）<br>🔵 日帰り：ウィンザー（地下鉄→電車）・オックスフォード（Oxford Tube直通バス）<br>🟣 文化：大英博物館（地下鉄20分）</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">🚌</div>
+      <div class="tip-content">
+        <div class="tip-title">9番バスは「動く展望台」</div>
+        <div class="tip-text">トラファルガー広場→ピカデリー→ナイツブリッジ→ケンジントンを走る絶景ルート。二階の一番前の席は3人で争奪戦必至！</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">🛒</div>
+      <div class="tip-content">
+        <div class="tip-title">スーパーでお土産＆ランチ調達</div>
+        <div class="tip-text">M&S Foodhall・Waitrose・Tescoはお土産＆ピクニックランチの宝庫。ビスケット・ジャム・紅茶など手頃でかわいいものがたくさん！</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">⚡</div>
+      <div class="tip-content">
+        <div class="tip-title">電源アダプターを忘れずに</div>
+        <div class="tip-text">イギリスはBF型（三角形の三又プラグ）。日本の電化製品はそのままでは使えません。変換アダプターを必ず持参！</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">💷</div>
+      <div class="tip-content">
+        <div class="tip-title">カード払いがほぼ使える</div>
+        <div class="tip-text">ロンドン市内はほぼどこでもカード（Visa/Mastercard）が使えます。小額現金（ポンド）は少し持っておくと安心。</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">☔</div>
+      <div class="tip-content">
+        <div class="tip-title">天気は変わりやすい</div>
+        <div class="tip-text">5月は比較的穏やかですが、にわか雨も。折りたたみ傘を一本持っていると安心。重ね着できる軽いジャケットもあると◎</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NRBY -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-header-label">👗 Shop</div>
+    <div class="section-header-title">行きたいお店</div>
+  </div>
+  <div style="padding: 16px;">
+    <div style="background:#fff; border-radius:12px; padding:16px; box-shadow:0 2px 10px rgba(44,74,62,0.07); border-left:4px solid var(--gold);">
+      <div style="font-size:17px; font-weight:600; color:var(--ink); margin-bottom:8px;">👗 NRBY（Elizabeth Street, Belgravia）</div>
+      <div style="font-size:15px; color:var(--ink-light); line-height:1.7;">
+        日本未展開のブランド。シルク・カシミア・リネンの上質な日常着。<br>
+        📍 34 Elizabeth St, SW1W 9NZ<br>
+        🕐 月〜土 10:00〜18:00（日曜定休）<br>
+        🚶 ハロッズから徒歩約10分
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<div class="footer">
+  <div class="footer-title">Have a wonderful trip! 🌸</div>
+  <div class="footer-text">久美子ねーさん・タケシ君・ともみんこの3人で<br>素敵なイギリス旅になりますように ✨<br><br>
+  <span style="opacity:0.4; font-size:14px;">旅のしおり · UK 2026 · 5.19 – 5.26</span>
+  </div>
+</div>
+
+<script>
+function toggleDay(card) {
+  card.classList.toggle('open');
+}
+document.querySelector('.day-card').classList.add('open');
+</script>
+
+</body>
+</html>
